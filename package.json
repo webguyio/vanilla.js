@@ -1,0 +1,18 @@
+{
+	"name": "vanilla-js",
+	"version": "0.1.0",
+	"description": "A lightweight vanilla JavaScript helper library",
+	"main": "vanilla.min.js",
+	"files": ["vanilla.js", "vanilla.min.js", "readme.md"],
+	"homepage": "https://github.com/webguyio/vanilla.js",
+	"bugs": {
+		"url": "https://github.com/webguyio/vanilla.js/issues"
+	},
+	"keywords": ["vanilla", "javascript", "helpers", "accessibility", "ui", "modal", "accordion", "lightbox", "forms"],
+	"author": "webguyio",
+	"license": "Unlicense",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/webguyio/vanilla.js"
+	}
+}

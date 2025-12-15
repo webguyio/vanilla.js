@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>vanilla.js Demo</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			line-height: 1.6;
+			color: #777;
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 20px;
+			background: #111;
+		}
+		a {
+			color: #fff;
+		}
+		header {
+			text-align: center;
+			margin-bottom: 50px;
+			padding-bottom: 20px;
+			border-bottom: 2px solid #333;
+		}
+		h1 {
+			font-size: 2.5rem;
+			margin-bottom: 10px;
+		}
+		h2 {
+			font-size: 1.5rem;
+			margin: 40px 0 20px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid #333;
+		}
+		section {
+			margin-bottom: 40px;
+		}
+		.demo-box {
+			background: #222;
+			padding: 20px;
+			border-radius: 5px;
+			margin-bottom: 20px;
+		}
+		button, .btn {
+			background: #007bff;
+			color: white;
+			border: none;
+			padding: 10px 20px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 14px;
+			margin: 5px;
+		}
+		button:hover, .btn:hover {
+			background: #0056b3;
+		}
+		.alert {
+			background: #fff3cd;
+			border: 1px solid #ffc107;
+			padding: 15px;
+			border-radius: 4px;
+			margin-bottom: 10px;
+			position: relative;
+		}
+		.alert button {
+			position: absolute;
+			top: 5px;
+			right: 10px;
+			background: transparent;
+			color: #856404;
+			font-size: 20px;
+			padding: 0;
+			margin: 0;
+			width: 30px;
+			height: 30px;
+		}
+		input[type="text"],
+		input[type="email"],
+		input[type="password"],
+		textarea {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			margin-bottom: 10px;
+			font-size: 14px;
+		}
+		input.is-invalid {
+			border-color: #dc3545;
+		}
+		input.is-valid {
+			border-color: #28a745;
+		}
+		.error-message {
+			color: #dc3545;
+			font-size: 12px;
+			display: block;
+			margin-top: -8px;
+			margin-bottom: 10px;
+		}
+		pre {
+			background: #2d2d2d;
+			color: #f8f8f2;
+			padding: 15px;
+			border-radius: 4px;
+			overflow-x: auto;
+		}
+		#menu {
+			background: #333;
+			color: white;
+			padding: 20px;
+			display: none;
+		}
+		#menu.is-active {
+			display: block;
+		}
+		nav[data-nav="main-nav"] {
+			background: #333;
+			color: white;
+			padding: 20px;
+			display: none;
+		}
+		nav[data-nav="main-nav"].is-active {
+			display: block;
+		}
+		[data-back-to-top] {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			z-index: 1000;
+		}
+		[data-accordion-content] {
+			padding: 15px;
+			background: #222;
+		}
+		[data-accordion-trigger] {
+			width: 100%;
+			text-align: left;
+			background: #007bff;
+			color: white;
+			padding: 15px;
+			border: none;
+			cursor: pointer;
+			margin-bottom: 5px;
+		}
+		[data-accordion-trigger]:hover {
+			background: #0056b3;
+		}
+		[data-dropdown] {
+			position: relative;
+			display: inline-block;
+		}
+		[data-dropdown-menu] {
+			display: none;
+			position: absolute;
+			background: #222;
+			border: 1px solid #ddd;
+			min-width: 200px;
+			box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+			z-index: 1000;
+		}
+		[data-dropdown-menu].is-active {
+			display: block;
+		}
+		[data-dropdown-menu] a {
+			display: block;
+			padding: 10px 15px;
+			color: #fff;
+			text-decoration: none;
+		}
+		[data-dropdown-menu] a:hover {
+			background: #111;
+		}
+		[data-modal] {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.5);
+			z-index: 9999;
+			align-items: center;
+			justify-content: center;
+		}
+		[data-modal].is-active {
+			display: flex;
+		}
+		.modal-content {
+			background: #222;
+			padding: 30px;
+			border-radius: 5px;
+			max-width: 500px;
+			width: 90%;
+			position: relative;
+		}
+		[data-modal-close] {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			background: transparent;
+			color: #fff;
+			font-size: 30px;
+			padding: 0;
+			width: 40px;
+			height: 40px;
+		}
+		.password-field {
+			position: relative;
+		}
+		.password-field input {
+			padding-right: 100px;
+		}
+		.password-field button {
+			position: absolute;
+			right: 5px;
+			top: 5px;
+			padding: 5px 10px;
+			font-size: 12px;
+		}
+		.gallery {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: 15px;
+			margin-top: 20px;
+		}
+		.gallery img {
+			width: 100%;
+			height: 200px;
+			object-fit: cover;
+			border-radius: 4px;
+		}
+		.video-demo {
+			margin-top: 20px;
+		}
+		footer {
+			margin-top: 100px;
+			padding-top: 20px;
+			border-top: 2px solid #333;
+			text-align: center;
+			color: #666;
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<h1>vanilla.js</h1>
+		<p>A lightweight vanilla JavaScript helper library</p>
+		<p><strong>Version 0.1</strong> | Public Domain | <a href="https://github.com/webguyio/vanilla.js">GitHub</a></p>
+	</header>
+
+	<section id="toggle">
+		<h2>Toggle Classes</h2>
+		<div class="demo-box">
+			<button data-toggle-class="is-active" data-toggle-target="#menu">Toggle Menu</button>
+			<div id="menu">
+				<p>This menu was toggled with vanilla.js!</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="dismissible">
+		<h2>Dismissible Alerts</h2>
+		<div class="demo-box">
+			<div class="alert" data-dismissible>
+				<p>This is a dismissible alert. Click the × to close it.</p>
+				<button data-dismiss>&times;</button>
+			</div>
+			<div class="alert" data-dismissible>
+				<p>Here's another one you can dismiss.</p>
+				<button data-dismiss>&times;</button>
+			</div>
+		</div>
+	</section>
+
+	<section id="password">
+		<h2>Password Toggle</h2>
+		<div class="demo-box">
+			<div class="password-field">
+				<input type="password" id="pwd" placeholder="Enter password">
+				<button data-password-toggle="#pwd">Show</button>
+			</div>
+		</div>
+	</section>
+
+	<section id="copy">
+		<h2>Copy to Clipboard</h2>
+		<div class="demo-box">
+			<button data-copy="This text was copied to your clipboard!">Copy Direct Text</button>
+			<pre id="code-snippet">const greeting = 'Hello, World!';</pre>
+			<button data-copy-target="#code-snippet">Copy Code</button>
+		</div>
+	</section>
+
+	<section id="external">
+		<h2>External Link Handling</h2>
+		<div class="demo-box">
+			<p>These links open automatically in new tabs:</p>
+			<a href="https://github.com">GitHub</a> |
+			<a href="https://developer.mozilla.org">MDN</a> |
+			<a href="https://example.com" data-internal>Internal Link (won't open in new tab)</a>
+		</div>
+	</section>
+
+	<section id="accessible">
+		<h2>Accessible Interaction Handler</h2>
+		<div class="demo-box">
+			<div tabindex="0" onclick="alert('Clicked! Also works with Enter/Space keys.')" style="padding: 15px; background: #007bff; color: white; cursor: pointer; border-radius: 4px; display: inline-block;">
+				Click or press Enter/Space
+			</div>
+		</div>
+	</section>
+
+	<section id="smooth-scroll">
+		<h2>Smooth Scroll</h2>
+		<div class="demo-box">
+			<a href="#footer">Scroll to Footer</a> |
+			<a href="#top">Scroll to Top</a> |
+			<a href="#smooth-scroll" data-scroll-offset="80">Scroll Here (with offset)</a>
+		</div>
+	</section>
+
+	<section id="responsive-video">
+		<h2>Responsive Videos</h2>
+		<div class="demo-box">
+			<div class="video-demo">
+				<iframe data-responsive-video="16:9" width="1920" height="1080" src="https://www.youtube.com/embed/_Zt1EuIEhvw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+			</div>
+		</div>
+	</section>
+
+	<section id="loading">
+		<h2>Loading States</h2>
+		<div class="demo-box">
+			<form data-loading-form onsubmit="event.preventDefault(); setTimeout(() => location.reload(), 2000);">
+				<button type="submit" data-loading-button data-loading-text="Submitting...">Submit Form</button>
+			</form>
+			<p style="font-size: 12px; color: #666; margin-top: 10px;">Page will reload after 2 seconds to reset demo</p>
+		</div>
+	</section>
+
+	<section id="mobile-nav">
+		<h2>Mobile Nav Toggle</h2>
+		<div class="demo-box">
+			<button data-nav-toggle="main-nav" aria-expanded="false">Toggle Navigation</button>
+			<nav data-nav="main-nav">
+				<ul>
+					<li><a href="#">Home</a></li>
+					<li><a href="#">About</a></li>
+					<li><a href="#">Services</a></li>
+					<li><a href="#">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+
+	<section id="validation">
+		<h2>Form Validation</h2>
+		<div class="demo-box">
+			<form data-validate-form>
+				<input type="email" id="email" placeholder="Email" required>
+				<input type="password" id="password" placeholder="Password" required minlength="6">
+				<input type="password" id="confirm" placeholder="Confirm Password" data-validate-match="#password" required>
+				<button type="submit">Submit</button>
+			</form>
+		</div>
+	</section>
+
+	<section id="accordion">
+		<h2>Accordion</h2>
+		<div class="demo-box">
+			<div data-accordion data-accordion-close-others="true">
+				<button data-accordion-trigger aria-expanded="false">What is vanilla.js?</button>
+				<div data-accordion-content>
+					<p>vanilla.js is a lightweight vanilla JavaScript helper library for common website functionality.</p>
+				</div>
+
+				<button data-accordion-trigger aria-expanded="false">Why use vanilla JavaScript?</button>
+				<div data-accordion-content>
+					<p>Vanilla JavaScript is faster, lighter, and doesn't require external dependencies like jQuery.</p>
+				</div>
+
+				<button data-accordion-trigger aria-expanded="false">Is it free to use?</button>
+				<div data-accordion-content>
+					<p>Yes! vanilla.js is released into the public domain. Use it freely in any project.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="dropdown">
+		<h2>Dropdown Menus</h2>
+		<div class="demo-box">
+			<div data-dropdown>
+				<button data-dropdown-trigger aria-expanded="false">Open Dropdown</button>
+				<div data-dropdown-menu>
+					<a href="#">Option 1</a>
+					<a href="#">Option 2</a>
+					<a href="#">Option 3</a>
+					<a href="#">Option 4</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="modal">
+		<h2>Modal/Dialog</h2>
+		<div class="demo-box">
+			<button data-modal-open="demo-modal">Open Modal</button>
+		</div>
+
+		<div data-modal="demo-modal" data-modal-close-esc="true" data-modal-close-overlay="true" aria-hidden="true">
+			<div class="modal-content">
+				<button data-modal-close>&times;</button>
+				<h3>Modal Title</h3>
+				<p>This is an accessible modal with focus trapping and keyboard support. Try pressing ESC or clicking outside to close.</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="lightbox">
+		<h2>Image Lightbox</h2>
+		<div class="demo-box">
+			<p>Click any image to open in lightbox:</p>
+			<div class="gallery">
+				<img src="https://picsum.photos/1920/1080?random=1" data-lightbox alt="Random Image 1">
+				<img src="https://picsum.photos/1920/1080?random=2" data-lightbox alt="Random Image 2">
+				<img src="https://picsum.photos/1920/1080?random=3" data-lightbox alt="Random Image 3">
+				<img src="https://picsum.photos/1920/1080?random=4" data-lightbox alt="Random Image 4">
+				<img src="https://picsum.photos/1920/1080?random=5" data-lightbox alt="Random Image 5">
+			</div>
+		</div>
+	</section>
+
+	<button data-back-to-top>↑ Back to Top</button>
+
+	<footer id="footer"></footer>
+
+	<script src="vanilla.js"></script>
+
+</body>
+</html>
